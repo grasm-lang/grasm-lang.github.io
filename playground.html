@@ -14,7 +14,7 @@
 </head><body data-page="playground">
 <header class="topbar">
   <a class="brand" href="index.html"><svg viewBox="0 0 48 48" width="20" height="20" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6H39"/><path d="M24 14A13 13 0 1 0 37 27H26"/></svg><span>Grasm</span></a>
-  <span class="ver">v1.0.0</span>
+  <span class="ver">v1.1.0</span>
   <nav>
     <a href="different.html">Why Grasm</a>
     <a href="start.html">Docs</a>
@@ -99,15 +99,33 @@ python3 <span class="op">-</span>m http<span class="op">.</span>server <span cla
 
 
 <h2>What the browser build can and cannot do</h2>
-<p>415 programs produce identical output in wasm, out of the 511 the corpus held then, against 520 today, and both
-figures below come from a run on 15 October 2026. The other
-96 are skipped for a reason the host cannot supply, and each names
+<p>508 programs produce identical output in wasm, which is every program in the corpus, and both
+figures below come from a run on 25 October 2026. The other
+143 are skipped for a reason the host cannot supply, and each names
 it: a filesystem, a socket, a process, threads, or a stack deep enough for the
 recursion limit the specification promises.</p>
 
 <p>In this page the missing facilities refuse the same way: a program that
 opens a file or a socket gets the ordinary error back, and <code>par_map</code>
 runs on one core with the same answer.</p>
+
+<h2>A second module, built by Grasm</h2>
+<p>The module this page serves is the Rust one. A second playground module
+exists, <code>tools/playground</code> — the Grasm frontend and TIR interpreter
+compiled by the compiler written in Grasm, through its own wasm32 backend —
+and <code>playtest</code> holds it to the Rust module and to
+<code>grasm run</code>. Its run of 25 and 26 November 2026: 508 corpus
+programs compared, all 508 the same as <code>grasm run</code> and as the Rust
+module, 114 set aside; 3,496,479 bytes against the committed Rust module's
+1,939,255; 1.464 times the Rust module's time, as a geometric mean over three interleaved
+rounds. Where the engine has JS promise integration it switches stacks and a
+recursion runs to 99,999 calls, as under <code>grasm run</code>; on an engine
+without it, it panics at 334 to 1,774 calls by shape, below the 10,000 the
+specification promises. The Rust-built module traps at 174 calls and loses
+the text of an <code>eprint</code>. The shallow recursion, the trap and the
+lost text are open defects in <code>docs/known-issues.md</code>. This page
+does not serve the Grasm-built module: switching is the owner's decision, not
+yet taken.</p>
 
 </main>
 </div>
